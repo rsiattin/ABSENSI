@@ -19,7 +19,7 @@ var FOTO_HDR = ['userId', 'foto', 'updatedAt'];
 var SH_RESET = 'ResetReq';
 var RESET_HDR = ['id', 'userId', 'username', 'nama', 'unit', 'createdAt', 'status'];
 var MAX_FOTO_PROFIL = 45000;     // karakter base64 (foto profil 160px ~ 8-12 KB)
-var API_VERSION = 19;             // dinaikkan tiap ada aksi baru; dipakai aplikasi untuk mendeteksi backend lama
+var API_VERSION = 20;             // dinaikkan tiap ada aksi baru; dipakai aplikasi untuk mendeteksi backend lama
 var TEMP_PW_MENIT_EMAIL = 60;
 var TEMP_PW_MENIT_ADMIN = 24 * 60;
 var ABSEN_HDR = ['id', 'tanggal', 'userId', 'nama', 'unit', 'shift', 'jamMasuk', 'jamPulang', 'tglPulang',
@@ -32,8 +32,10 @@ var SHIFTS = ['P', 'S', 'D', 'M', 'R', 'L'];   // P=Pagi, S=Siang, D=Middle, M=M
 var SHIFTS_PICK = ['P', 'S', 'D', 'M', 'R'];
 var SH_UNIT = 'Unit';
 var PFX_JADWAL = 'Jadwal_';
-var JADWAL_HDR = ['userId', 'tanggal', 'shift'];   // rencana shift per orang per tanggal (P/S/D/M/R/L)
+var JADWAL_HDR = ['userId', 'tanggal', 'shift', 'area'];   // rencana shift per orang per tanggal (P/S/D/M/R/L)
 var UNIT_HDR = ['nama'];
+var SH_AREA = 'Area';
+var AREA_HDR = ['nama'];
 var FLAG_CEK = ['LOKASI_JAUH', 'GPS_GAGAL', 'JAM_BEDA', 'JADWAL_L', 'GPS_CURIGA'];
 var SESSION_HOURS = 12;
 var SESSION_HOURS_REMEMBER = 24 * 30;
@@ -50,6 +52,7 @@ function setup() {
   ensureSheet_(ss, SH_FOTO, FOTO_HDR);
   ensureSheet_(ss, SH_RESET, RESET_HDR);
   ensureSheet_(ss, SH_UNIT, UNIT_HDR);
+  ensureSheet_(ss, SH_AREA, AREA_HDR);
   var cfg = ensureSheet_(ss, SH_CONFIG, ['key', 'value']);
   if (cfg.getLastRow() < 2) {
     cfg.getRange(2, 1, 2, 2).setValues([['lokasi', '[]'], ['retensiFotoHari', '90']]);
@@ -542,6 +545,54 @@ function actUnitHapus_(u, p) {
   CacheService.getScriptCache().remove('UNITS');
   return { ok: true, units: getUnits_() };
 }
+
+/* ---- Area jaga per shift (v50) ---- */
+function areaSheet_() { return ensureSheet_(SpreadsheetApp.getActiveSpreadsheet(), SH_AREA, AREA_HDR); }
+function getAreas_() {
+  var cache = CacheService.getScriptCache(), c = cache.get('AREAS');
+  if (c) return JSON.parse(c);
+  var rows = readAll_(areaSheet_()), out = [];
+  for (var i = 0; i < rows.length; i++) { var n = String(rows[i].nama || '').trim(); if (n) out.push(n); }
+  cache.put('AREAS', JSON.stringify(out), 600);
+  return out;
+}
+function areaClean_(v) { return String(v || '').replace(/[;=|]/g, ' ').replace(/\s+/g, ' ').trim().substring(0, 40); }
+function actAreaSave_(u, p) {
+  if (u.role !== 'admin') throw fail_('Hanya admin.');
+  var nama = areaClean_(p.nama);
+  if (!nama) throw fail_('Nama area wajib diisi.');
+  var sh = areaSheet_(), rows = readAll_(sh);
+  for (var i = 0; i < rows.length; i++) if (String(rows[i].nama).toLowerCase() === nama.toLowerCase()) throw fail_('Area sudah ada.');
+  sh.appendRow([nama]);
+  CacheService.getScriptCache().remove('AREAS');
+  return { ok: true, areas: getAreas_() };
+}
+function actAreaHapus_(u, p) {
+  if (u.role !== 'admin') throw fail_('Hanya admin.');
+  var nama = String(p.nama || '').trim(), sh = areaSheet_(), rows = readAll_(sh);
+  for (var i = 0; i < rows.length; i++) if (rows[i].nama === nama) { sh.deleteRow(i + 2); break; }
+  CacheService.getScriptCache().remove('AREAS');
+  return { ok: true, areas: getAreas_() };
+}
+/** "P=Rcp IGD;S=Rcp Rajal" <-> {P:'Rcp IGD', S:'Rcp Rajal'} */
+function areaParse_(s) {
+  var o = {}, a = String(s || '').split(';');
+  for (var i = 0; i < a.length; i++) { var k = a[i].indexOf('='); if (k > 0) { var v = a[i].substring(k + 1).trim(); if (v) o[a[i].substring(0, k)] = v; } }
+  return o;
+}
+function areaStr_(o, shift) {
+  var ks = shift === 'L' ? [] : String(shift || '').split('+'), r = [];
+  for (var i = 0; i < ks.length; i++) { var v = areaClean_(o && o[ks[i]]); if (v) r.push(ks[i] + '=' + v); }
+  return r.join(';');
+}
+/** {tanggal:{P:'..'}} milik satu karyawan pada periode key */
+function areaMapUser_(userId, key) {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(PFX_JADWAL + key), map = {};
+  if (!sh) return map;
+  var rows = readAll_(sh);
+  for (var i = 0; i < rows.length; i++) if (rows[i].userId === userId && rows[i].area) map[rows[i].tanggal] = areaParse_(rows[i].area);
+  return map;
+}
 /** Siapa yang sedang jaga (absen masuk belum pulang), dikelompokkan per unit. Boleh dilihat semua karyawan. */
 function actJaga_(u) {
   var cache = CacheService.getScriptCache();
@@ -586,11 +637,22 @@ function actJaga_(u) {
     out.push({ unit: name, orang: byUnit[name] });
   }
   out.sort(function (a, b) { return a.unit.toLowerCase() < b.unit.toLowerCase() ? -1 : 1; });
+  var amc = {};
+  for (var oi = 0; oi < out.length; oi++) for (var oj = 0; oj < out[oi].orang.length; oj++) {
+    var po = out[oi].orang[oj], pk = periodKey_(po.tanggal);
+    if (!amc[pk]) {
+      amc[pk] = {};
+      var jsh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(PFX_JADWAL + pk);
+      if (jsh) { var jr = readAll_(jsh); for (var ji = 0; ji < jr.length; ji++) if (jr[ji].area) amc[pk][jr[ji].userId + '|' + jr[ji].tanggal] = jr[ji].area; }
+    }
+    var pa = areaParse_(amc[pk][po.userId + '|' + po.tanggal]);
+    po.area = pa[po.shift] || '';
+  }
   var res = { now: now, units: out };
   cache.put('JAGA', JSON.stringify(res), 20);
   return res;
 }
-function actInfoPublik_() { var c = getConfig_(); return { waAdmin: c.waAdmin || '', ver: API_VERSION, units: getUnits_() }; }
+function actInfoPublik_() { var c = getConfig_(); return { waAdmin: c.waAdmin || '', ver: API_VERSION, units: getUnits_(), areas: getAreas_() }; }
 function actSignup_(p) {
   var cache = CacheService.getScriptCache();
   var cnt = +(cache.get('SUN') || 0);
@@ -1245,7 +1307,7 @@ function actState_(u) {
   return {
     me: pubUserFull_(u), now: now, today: today, period: periodRange_(key),
     open: open ? pubRecord_(open.o) : null, todayRecords: recs, olderOpen: yRec,
-    laporan: lapAll, lokasi: cfg.lokasi, defaultRadius: DEFAULT_RADIUS, units: getUnits_(),
+    laporan: lapAll, lokasi: cfg.lokasi, defaultRadius: DEFAULT_RADIUS, units: getUnits_(), areas: getAreas_(),
     counts: u.role === 'admin' ? adminCounts_() : null,
     jadwalHariIni: jadwalFor_(u.id, today), jadwalBesok: jadwalFor_(u.id, addDays_(today, 1))
   };
@@ -1581,7 +1643,7 @@ function jadwalFor_(userId, dateStr) { return jadwalMap_(userId, periodKey_(date
 function actJadwal_(u, p) {
   var today = nowJ_().substring(0, 10);
   var key = validKey_(p.key) ? p.key : periodKey_(today);
-  return { period: periodRange_(key), today: today, jadwal: jadwalMap_(u.id, key) };
+  return { period: periodRange_(key), today: today, jadwal: jadwalMap_(u.id, key), area: areaMapUser_(u.id, key), areas: getAreas_() };
 }
 /** Jadwal rencana shift semua karyawan aktif (untuk Koord./Admin): {period, today, users:[{id,nama,unit}], jadwal:{userId:{tanggal:shift}}} */
 function actJadwalTim_(u, p) {
@@ -1605,6 +1667,8 @@ function actSaveJadwal_(u, p) {
   var per = periodRange_(key), items = p.items || {};
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ensureSheet_(ss, PFX_JADWAL + key, JADWAL_HDR);
+  if (sh.getLastColumn() < 4) { sh.getRange(1, 4).setValue('area').setFontWeight('bold').setBackground('#DCE8FA'); sh.getRange(1, 4, sh.getMaxRows(), 1).setNumberFormat('@'); }
+  var areas = p.areas || {};
   var last = sh.getLastRow(), idx = {};
   var vals = last >= 2 ? sh.getRange(2, 1, last - 1, 3).getValues() : [];
   for (var i = 0; i < vals.length; i++) if (String(vals[i][0]) === u.id) idx[String(vals[i][1])] = i + 2;
@@ -1614,10 +1678,11 @@ function actSaveJadwal_(u, p) {
     if (d < today) continue;                         // hari yang sudah lewat tidak bisa diubah
     var s = jadwalNorm_(items[d]);
     if (s === null) continue;
-    if (idx[d]) sh.getRange(idx[d], 3).setValue(s); else if (s) add.push([u.id, d, s]);
+    var as = areaStr_(areas[d], s);
+    if (idx[d]) { sh.getRange(idx[d], 3, 1, 2).setValues([[s, as]]); } else if (s) add.push([u.id, d, s, as]);
     n++;
   }
-  if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, 3).setValues(add);
+  if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, 4).setValues(add);
   CacheService.getScriptCache().remove('JD_' + u.id + '_' + key);
   return { ok: true, n: n };
 }
@@ -1691,6 +1756,8 @@ function doPost(e) {
       case 'karyawanApprove': r = actApprove_(u, p); break;
       case 'saveFotoProfil': r = actSaveFotoProfil_(u, p); break;
       case 'saveProfil': r = actSaveProfil_(u, p); break;
+      case 'areaSave': r = actAreaSave_(u, p); break;
+      case 'areaHapus': r = actAreaHapus_(u, p); break;
       case 'unitSave': r = actUnitSave_(u, p); break;
       case 'unitHapus': r = actUnitHapus_(u, p); break;
       default: r = { error: 'Aksi tidak dikenal: ' + p.action };
@@ -1702,4 +1769,37 @@ function doPost(e) {
   } finally {
     try { lock.releaseLock(); } catch (e2) { /* tidak terkunci */ }
   }
+}
+
+/* ==== BERSIHKAN DATA UJI COBA (jalankan SEKALI dari editor Apps Script sebelum dipakai resmi) ====
+ * Langkah: ubah KONFIRMASI jadi 'HAPUS' (dan HAPUS_AKUN_UJI jika akun uji ingin ikut dibuang),
+ * pilih fungsi bersihkanDataUji, klik Run, lalu kembalikan KONFIRMASI ke ''.
+ * Yang dihapus : semua sheet Absensi_*, Laporan_*, Jadwal_*, isi ResetReq, dan semua foto absen di Drive.
+ * Yang tetap   : Config (lokasi RS, email), Unit, akun karyawan (kecuali HAPUS_AKUN_UJI = true; admin tidak pernah dihapus). */
+function bersihkanDataUji() {
+  var KONFIRMASI = '';            // <- ubah jadi 'HAPUS' untuk menjalankan
+  var HAPUS_AKUN_UJI = false;     // true = hapus semua akun selain role admin (daftar ulang / import karyawan asli)
+  if (KONFIRMASI !== 'HAPUS') { Logger.log('Dibatalkan. Ubah KONFIRMASI menjadi \'HAPUS\' bila yakin.'); return; }
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var n = 0;
+  ss.getSheets().forEach(function (sh) {
+    var nm = sh.getName();
+    if (nm.indexOf(PFX_ABSEN) === 0 || nm.indexOf(PFX_LAPOR) === 0 || nm.indexOf(PFX_JADWAL) === 0) { ss.deleteSheet(sh); n++; }
+  });
+  var rs = ss.getSheetByName(SH_RESET);
+  if (rs && rs.getLastRow() > 1) rs.deleteRows(2, rs.getLastRow() - 1);
+  var fl = 0, root = ensureFolder_(), subs = root.getFolders();
+  while (subs.hasNext()) { subs.next().setTrashed(true); fl++; }
+  var files = root.getFiles();
+  while (files.hasNext()) { files.next().setTrashed(true); fl++; }
+  var ak = 0;
+  if (HAPUS_AKUN_UJI) {
+    var ks = karSheet_(), v = ks.getDataRange().getValues(), h = v[0], ir = h.indexOf('role'), iu = h.indexOf('id');
+    var fs = ss.getSheetByName(SH_FOTO);
+    for (var i = v.length - 1; i >= 1; i--) {
+      if (v[i][ir] !== 'admin') { ks.deleteRow(i + 1); ak++; }
+    }
+    if (fs && fs.getLastRow() > 1) fs.deleteRows(2, fs.getLastRow() - 1);
+  }
+  Logger.log('Selesai: ' + n + ' sheet data dihapus, ' + fl + ' item Drive dibuang ke sampah, ' + ak + ' akun dihapus.');
 }

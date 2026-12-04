@@ -766,6 +766,17 @@ button.tag.sc{border:0;font-family:inherit;cursor:pointer;} button.tag.sc.zero{c
 .hero{padding-top:14px !important;padding-bottom:10px !important;} .hero .clock{font-size:40px;} .hero .tagline{margin-top:4px;}
 .hero .avatar.xl{width:56px;height:56px;font-size:24px;}
 .q-tx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;} .q-tx.open{-webkit-line-clamp:unset;display:block;}
+
+.jc .p small{display:block;font-size:8.5px;font-weight:700;line-height:1.05;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.jc .p{line-height:1.1;padding:2px 0}.jc{min-height:64px}
+.ar-box{margin:6px 0 12px;background:#f6f9ff;border:1.5px solid #d5def0;border-radius:14px;padding:10px}
+.ar-box .lb{font-weight:800;font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ar-box .lb .tg{color:#fff;border-radius:7px;padding:1px 8px;font-size:11px}
+.ar-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ar-chips button{border:1.5px solid #cfd9ee;background:#fff;border-radius:999px;padding:6px 11px;font-weight:700;font-size:12.5px;color:#34456b}
+.ar-chips button.on{background:#0b2a5b;color:#fff;border-color:#0b2a5b}
+.ar-in{margin-top:8px;width:100%;border:1.5px solid #cfd9ee;border-radius:10px;padding:9px;font-size:13px}
+.ar-tag{display:inline-block;background:#e8f3ff;color:#0b4a9a;border-radius:7px;padding:1px 7px;font-size:11px;font-weight:800;margin-right:4px;white-space:nowrap}
+.paper .ket{margin-top:8px;font-size:10.5px;border:1px solid #d5def0;border-radius:6px;padding:6px 8px}
 </style>
 </head>
 <body>
@@ -941,7 +952,8 @@ button.tag.sc{border:0;font-family:inherit;cursor:pointer;} button.tag.sc.zero{c
       </div>
       <div id="adApp" class="hidden"><div class="small dim" style="margin-bottom:10px">Pendaftaran mandiri karyawan. Periksa foto & data, pilih peran, lalu setujui. Akun baru baru bisa login setelah disetujui.</div><div id="apList"></div></div>
       <div id="adRes" class="hidden"><div class="small dim" style="margin-bottom:10px">Karyawan yang lupa password masuk di sini (kecuali yang tidak punya no. WhatsApp tetapi punya email, dikirim otomatis lewat email). Buat password sementara lalu kirim lewat WhatsApp.</div><div id="rsList"></div></div>
-      <div id="adUnit" class="hidden"><div class="small dim" style="margin-bottom:10px">Daftar unit dipakai saat karyawan mendaftar dan untuk halaman Jaga Sekarang. Mengganti nama unit ikut mengubah unit semua karyawannya.</div><div class="row" style="margin-bottom:10px"><input class="inp grow" id="unNew" placeholder="Nama unit baru, mis. IGD"><button class="btn btn-primary btn-sm" id="unAdd">+ Tambah</button></div><div id="unList"></div></div>
+      <div id="adUnit" class="hidden"><div class="small dim" style="margin-bottom:10px">Daftar unit dipakai saat karyawan mendaftar dan untuk halaman Jaga Sekarang. Mengganti nama unit ikut mengubah unit semua karyawannya.</div><div class="row" style="margin-bottom:10px"><input class="inp grow" id="unNew" placeholder="Nama unit baru, mis. IGD"><button class="btn btn-primary btn-sm" id="unAdd">+ Tambah</button></div><div id="unList"></div>
+        <div class="glass card" style="margin-top:14px"><h3>📍 Area Jaga</h3><div class="small dim" style="margin-bottom:10px">Pilihan area saat karyawan mengisi Jadwal (mis. Rcp IGD). Tampil di kalender, cetakan jadwal, dan Jaga Sekarang. Menghapus area tidak mengubah jadwal yang sudah tersimpan.</div><div class="row" style="margin-bottom:10px"><input class="inp grow" id="arNew" maxlength="40" placeholder="Nama area baru, mis. Rcp IGD"><button class="btn btn-primary btn-sm" id="arAdd">+ Tambah</button></div><div id="arList"></div></div></div>
       <div id="adSet" class="hidden">
         <div class="glass card"><h3>📍 Titik Lokasi Absen</h3>
           <div class="small dim" style="margin-bottom:10px">Absen di luar radius tetap diterima, hanya diberi tanda "Lokasi jauh" untuk dicek atasan. Radius longgar (300–500 m) disarankan.</div>
@@ -2294,7 +2306,7 @@ async function makeTemp(userId, btn) {
 /* ---------------- JADWAL SHIFT ---------------- */
 const JD_OPT = [['', '— belum diisi'], ['P', '🌅 Pagi'], ['S', '☀️ Siang'], ['D', '🌤️ Middle'], ['M', '🌙 Malam'], ['R', '⏰ Lembur'], ['L', '🏠 Libur']];
 const DAYN = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-let jdKey = '', jdData = null, jdEdit = {}, jdWhich = 'cur';
+let jdKey = '', jdData = null, jdEdit = {}, jdEditA = {}, jdWhich = 'cur';
 function nextKeyJs(k) { let y = +k.slice(0, 4), m = +k.slice(5, 7) + 1; if (m > 12) { m = 1; y++; } return y + '-' + pad(m); }
 function noteHtml(r) { const a = []; if (r.noteMasuk) a.push('<b>Masuk:</b> ' + esc(r.noteMasuk)); if (r.notePulang) a.push('<b>Pulang:</b> ' + esc(r.notePulang)); return a.length ? '<div class="rec-note">💬 ' + a.join('<br>') + '</div>' : ''; }
 /** Menit lembur per userId: hanya shift Lembur (R), absen tidak sah tidak dihitung. */
@@ -2325,13 +2337,16 @@ function jdDates(per) {
   for (; t <= e; t += 86400000) { const d = new Date(t); out.push({ d: d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()), w: d.getUTCDay() }); }
   return out;
 }
+function jdAreaAll(d) { return d in jdEditA ? jdEditA[d] : ((jdData && jdData.area && jdData.area[d]) || {}); }
+function jdAr(d, k) { const v = jdVal(d); return (v && v !== 'L' && v.split('+').includes(k)) ? (jdAreaAll(d)[k] || '') : ''; }
+function jdAreaList() { return (jdData && jdData.areas) || (S && S.areas) || []; }
 function jdVal(d) { return d in jdEdit ? jdEdit[d] : ((jdData && jdData.jadwal[d]) || ''); }
 async function initJadwal() {
   $('jdNotifBox').style.display = ('Notification' in window && Notification.permission === 'default') ? 'block' : 'none';
   await loadJadwal(jdWhich);
 }
 async function loadJadwal(which) {
-  jdWhich = which; jdEdit = {};
+  jdWhich = which; jdEdit = {}; jdEditA = {};
   $('jdCur').classList.toggle('sel', which === 'cur'); $('jdNext').classList.toggle('sel', which === 'next');
   $('jdList').innerHTML = '<div class="empty">Memuat…</div>';
   try {
@@ -2341,7 +2356,7 @@ async function loadJadwal(which) {
 }
 function jdCellHtml(x, today) {
   const v = jdVal(x.d), past = x.d < today, ed = x.d in jdEdit;
-  const chips = v === 'L' ? '<span class="p sh-L">Libur</span>' : v.split('+').filter(Boolean).map((k) => `<span class="p sh-${k}">${SHIFT_NAME[k].slice(0, 3)}</span>`).join('');
+  const chips = v === 'L' ? '<span class="p sh-L">Libur</span>' : v.split('+').filter(Boolean).map((k) => { const a = jdAr(x.d, k); return `<span class="p sh-${k}">${SHIFT_NAME[k].slice(0, 3)}${a ? `<small title="${esc(a)}">${esc(a)}</small>` : ''}</span>`; }).join('');
   return `<div class="jc ${past ? 'past' : ''} ${x.d === today ? 'today' : ''} ${x.w === 0 ? 'sun' : ''} ${v === 'L' ? 'off' : ''} ${!v ? 'empty' : ''} ${ed ? 'edited' : ''}" data-d="${x.d}"><span class="n">${x.n}</span>${chips}</div>`;
 }
 function renderJadwal() {
@@ -2356,19 +2371,40 @@ function renderJadwal() {
 }
 function jdOpenPick(d) {
   const v = jdVal(d).split('+'); let a = v[0] || '', b = v[1] || '';
+  const ar = Object.assign({}, jdAreaAll(d)), lain = {}, AL = jdAreaList();
+  ['P', 'S', 'D', 'M', 'R'].forEach((k) => { if (ar[k] && !AL.includes(ar[k])) lain[k] = true; });
   const w = new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10))).getUTCDay();
   const IC = { P: '🌅', S: '☀️', D: '🌤️', M: '🌙', R: '⏰', L: '🏠' };
   const btns = (cur, none, kinds) => kinds.map((k) => `<button type="button" data-k="${k}" class="${cur === k ? 'on sh-' + k : ''}"><i>${IC[k]}</i>${SHIFT_NAME[k]}</button>`).join('') + `<button type="button" data-k="" class="${cur === '' ? 'on sh-L' : ''}"><i>➖</i>${none}</button>`;
-  openGen(`<h2>🗓️ ${esc(DAYN[w])}, ${esc(fmtDateShort(d))}</h2><div class="small dim">Shift utama</div><div class="pick-sh" id="pk1"></div><div class="small dim">Shift ke-2 (dobel, opsional)</div><div class="pick-sh" id="pk2"></div>
+  const box = (k) => !k || k === 'L' ? '' : `<div class="ar-box" data-k="${k}"><div class="lb"><span class="tg" style="background:${SHC[k]}">${SHIFT_NAME[k]}</span> Area jaga <span class="small dim">(opsional)</span></div><div class="ar-chips">${AL.map((x) => `<button type="button" data-a="${esc(x)}" class="${ar[k] === x && !lain[k] ? 'on' : ''}">${esc(x)}</button>`).join('')}<button type="button" data-a="__lain" class="${lain[k] ? 'on' : ''}">Lainnya…</button></div>${lain[k] ? `<input class="ar-in" maxlength="40" placeholder="Ketik nama area" value="${esc(ar[k] || '')}">` : ''}</div>`;
+  openGen(`<h2>🗓️ ${esc(DAYN[w])}, ${esc(fmtDateShort(d))}</h2><div class="small dim">Shift utama</div><div class="pick-sh" id="pk1"></div><div id="ar1"></div><div class="small dim">Shift ke-2 (dobel, opsional)</div><div class="pick-sh" id="pk2"></div><div id="ar2"></div>
     <div class="foot"><button class="btn" onclick="closeGen()">Batal</button><button class="btn btn-primary" id="pkOk">Terapkan</button></div>`);
+  const bindBox = (host) => host.querySelectorAll('.ar-box').forEach((bx) => {
+    const k = bx.dataset.k;
+    bx.querySelectorAll('.ar-chips button').forEach((c) => c.addEventListener('click', () => {
+      const val = c.dataset.a;
+      if (val === '__lain') { lain[k] = !lain[k]; if (lain[k]) ar[k] = ''; else delete ar[k]; }
+      else { lain[k] = false; if (ar[k] === val) delete ar[k]; else ar[k] = val; }
+      draw();
+    }));
+    const inp = bx.querySelector('.ar-in'); if (inp) inp.addEventListener('input', () => { ar[k] = inp.value; });
+  });
   const draw = () => {
     $('pk1').innerHTML = btns(a, 'Kosong', ['P', 'S', 'D', 'M', 'R', 'L']); $('pk2').innerHTML = btns(b, 'Tidak ada', ['P', 'S', 'D', 'M', 'R']);
+    $('ar1').innerHTML = box(a); $('ar2').innerHTML = box(b); bindBox($('ar1')); bindBox($('ar2'));
     $('pk2').querySelectorAll('button').forEach((x) => { if (!a || a === 'L' || (x.dataset.k && x.dataset.k === a)) x.disabled = true; });
     $('pk1').querySelectorAll('button').forEach((x) => x.addEventListener('click', () => { a = x.dataset.k; if (!a || a === 'L' || b === a) b = ''; draw(); }));
     $('pk2').querySelectorAll('button').forEach((x) => x.addEventListener('click', () => { b = x.dataset.k; draw(); }));
   };
   draw();
-  $('pkOk').addEventListener('click', () => { const nv = a ? (b && a !== 'L' ? a + '+' + b : a) : ''; const old = (jdData.jadwal[d] || ''); if (nv === old) delete jdEdit[d]; else jdEdit[d] = nv; closeGen(); renderJadwal(); });
+  $('pkOk').addEventListener('click', () => {
+    const nv = a ? (b && a !== 'L' ? a + '+' + b : a) : '';
+    const na = {}; (nv && nv !== 'L' ? nv.split('+') : []).forEach((k) => { const t = String(ar[k] || '').replace(/[;=|]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40); if (t) na[k] = t; });
+    const old = (jdData.jadwal[d] || ''), oa = (jdData.area && jdData.area[d]) || {};
+    const oaN = {}; (old && old !== 'L' ? old.split('+') : []).forEach((k) => { if (oa[k]) oaN[k] = oa[k]; });
+    if (nv === old && JSON.stringify(na) === JSON.stringify(oaN)) { delete jdEdit[d]; delete jdEditA[d]; } else { jdEdit[d] = nv; jdEditA[d] = na; }
+    closeGen(); renderJadwal();
+  });
 }
 function jdSummary() {
   const cnt = {}; let kosong = 0, dobel = 0;
@@ -2385,9 +2421,10 @@ $('jdNotif').addEventListener('click', async () => { try { const r = await Notif
 $('jdSave').addEventListener('click', async () => {
   const items = Object.assign({}, jdEdit), b = $('jdSave'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Menyimpan…';
   try {
-    const ok = (d) => Object.keys(items).every((k) => (d.jadwal[k] || '') === items[k]);
-    const r = await sendAndConfirm('saveJadwal', { key: jdKey, items }, () => apiGet('jadwal', { key: jdKey }), ok);
-    if (r) { jdData = r; jdEdit = {}; renderJadwal(); toast('✅ Jadwal tersimpan'); await loadState(); renderJadwalBanner(); } else { toast(NOT_CONFIRMED, true); jdSummary(); }
+    const areas = {}; Object.keys(items).forEach((k) => { const o = {}, v = items[k], src = jdAreaAll(k); (v && v !== 'L' ? v.split('+') : []).forEach((q) => { if (src[q]) o[q] = src[q]; }); areas[k] = o; });
+    const ok = (d) => Object.keys(items).every((k) => (d.jadwal[k] || '') === items[k] && JSON.stringify((d.area && d.area[k]) || {}) === JSON.stringify(areas[k]));
+    const r = await sendAndConfirm('saveJadwal', { key: jdKey, items, areas }, () => apiGet('jadwal', { key: jdKey }), ok);
+    if (r) { jdData = r; jdEdit = {}; jdEditA = {}; renderJadwal(); toast('✅ Jadwal tersimpan'); await loadState(); renderJadwalBanner(); } else { toast(NOT_CONFIRMED, true); jdSummary(); }
   } catch (e) { toast(e.message, true); jdSummary(); }
 });
 
@@ -2396,14 +2433,16 @@ $('jdSave').addEventListener('click', async () => {
 function paperOpen(html) { $('rkPaper').innerHTML = html; $('ovRekap').className = 'overlay show'; $('ovRekap').scrollTop = 0; }
 function paperKop(sub) { const logo = $('lgLogo') ? $('lgLogo').src : ''; return `<div class="kop">${logo ? `<img src="${logo}" alt="">` : ''}<div><b>RSI At-Tin Husada Ngawi</b><span>${esc(sub)}</span></div></div>`; }
 function paperFoot() { const nw = nowJ(); return `<div class="foot2">Dicetak dari aplikasi Absensi RSI At-Tin Husada · ${esc(fmtDate(nw.date))} ${esc(nw.hhmm)}</div>`; }
-function jdShiftText(v) { return v ? (v === 'L' ? 'Libur' : v.split('+').map((k) => SHIFT_NAME[k] || k).join(' + ')) : '—'; }
+function jdShiftText(v, d) { return v ? (v === 'L' ? 'Libur' : v.split('+').map((k) => (SHIFT_NAME[k] || k) + (d && jdAr(d, k) ? ' (' + jdAr(d, k) + ')' : '')).join(' + ')) : '—'; }
 function openJdPrint() {
   if (!jdData) return toast('Jadwal belum dimuat', true);
   const per = jdData.period, days = jdDates(per);
-  const rows = days.map((x, i) => { const v = jdVal(x.d); return `<tr class="${x.w === 0 ? 'tot' : ''}"><td class="n">${i + 1}</td><td>${esc(fmtDateShort(x.d))}</td><td>${esc(DAYN[x.w])}</td><td>${esc(jdShiftText(v))}</td></tr>`; }).join('');
+  const rows = days.map((x, i) => { const v = jdVal(x.d); return `<tr class="${x.w === 0 ? 'tot' : ''}"><td class="n">${i + 1}</td><td>${esc(fmtDateShort(x.d))}</td><td>${esc(DAYN[x.w])}</td><td>${esc(jdShiftText(v, x.d))}</td></tr>`; }).join('');
+  const used = []; days.forEach((x) => { const v = jdVal(x.d); (v && v !== 'L' ? v.split('+') : []).forEach((k) => { const a = jdAr(x.d, k); if (a && !used.includes(a)) used.push(a); }); });
+  const kets = '<div class="ket"><b>Keterangan:</b> Shift: ' + ['P', 'S', 'D', 'M', 'R'].map((k) => SHIFT_NAME[k]).join(', ') + ', Libur.' + (used.length ? ' Area jaga: ' + used.map(esc).join(', ') + '. Penulisan "Pagi (Area)" berarti shift Pagi di area tersebut.' : '') + '</div>';
   paperOpen(`${paperKop('Jadwal Shift Karyawan')}<h2>RENCANA JADWAL SHIFT</h2><div class="per">${esc(fmtDate(per.start))} s/d ${esc(fmtDate(per.end))}</div>
     <div class="idt"><span>Nama</span><b>${esc(me.nama)}</b><span>Unit</span><div>${esc(me.unit || '-')}</div></div>
-    <table class="det"><tr><th class="n" style="width:34px">No</th><th style="width:25%">Tanggal</th><th style="width:20%">Hari</th><th>Shift</th></tr>${rows}</table>${paperFoot()}`);
+    <table class="det"><tr><th class="n" style="width:34px">No</th><th style="width:25%">Tanggal</th><th style="width:20%">Hari</th><th>Shift / Area</th></tr>${rows}</table>${kets}${paperFoot()}`);
 }
 $('jdPrint').addEventListener('click', openJdPrint);
 function tmScope() { const unit = $('tmUnit').value; return { unit, sum: tmData.summary.filter((s) => !unit || (unit === '__none' ? !String(s.unit || '').trim() : s.unit === unit)) }; }
@@ -2430,7 +2469,7 @@ const PERSON_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="tr
 const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
 function jgAva(id) { return jgFoto[id] ? `<img alt="" src="${jgFoto[id]}">` : PERSON_SVG; }
 function jgPerson(o, unitLabel) {
-  return `<div class="jg-p${o.selesai ? ' done' : ''}"><div class="jg-ava" data-uid="${esc(o.userId)}">${jgAva(o.userId)}</div><div class="grow"><div class="t">${esc(o.nama)}${o.userId === me.id ? ' <span class="small dim">(Anda)</span>' : ''}</div><div class="small dim">${unitLabel ? esc(unitLabel) + ' · ' : ''}masuk ${esc(o.jamMasuk)}${o.selesai ? ' · pulang ' + esc(o.jamPulang || '') : ''}${o.tanggal !== jagaData.now.substring(0, 10) ? ' · ' + fmtDate(o.tanggal) : ''}</div></div><span class="tag tag-${esc(o.shift)}">${esc(SHIFT_NAME[o.shift] || o.shift)}</span>${o.hp ? `<a class="jg-wa" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(o.nama)}" title="Chat WhatsApp" href="${waLink(o.hp, 'Assalamualaikum ' + o.nama + ', ')}">${WA_ICON}</a>` : ''}</div>`;
+  return `<div class="jg-p${o.selesai ? ' done' : ''}"><div class="jg-ava" data-uid="${esc(o.userId)}">${jgAva(o.userId)}</div><div class="grow"><div class="t">${esc(o.nama)}${o.userId === me.id ? ' <span class="small dim">(Anda)</span>' : ''}</div><div class="small dim">${unitLabel ? esc(unitLabel) + ' · ' : ''}masuk ${esc(o.jamMasuk)}${o.selesai ? ' · pulang ' + esc(o.jamPulang || '') : ''}${o.tanggal !== jagaData.now.substring(0, 10) ? ' · ' + fmtDate(o.tanggal) : ''}</div></div>${o.area ? `<span class="ar-tag">📍 ${esc(o.area)}</span>` : ''}<span class="tag tag-${esc(o.shift)}">${esc(SHIFT_NAME[o.shift] || o.shift)}</span>${o.hp ? `<a class="jg-wa" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(o.nama)}" title="Chat WhatsApp" href="${waLink(o.hp, 'Assalamualaikum ' + o.nama + ', ')}">${WA_ICON}</a>` : ''}</div>`;
 }
 async function loadJagaFotos() {
   if (jgFotoBusy || !jagaData) return;
@@ -2481,7 +2520,22 @@ renderJaga = ((orig) => function () { orig(); loadJagaFotos(); })(renderJaga);
 $('jgRefresh').addEventListener('click', () => loadJaga()); $('jgUnit').addEventListener('change', renderJaga); $('jgShift').addEventListener('change', renderJaga);
 
 /* ---------------- ADMIN: MASTER UNIT ---------------- */
+function renderAreaAdmin() {
+  const L = (S && S.areas) || [];
+  $('arList').innerHTML = L.length ? L.map((a) => `<div class="item row between" data-a="${esc(a)}"><div class="t">${esc(a)}</div><button class="btn btn-sm" data-act="del">Hapus</button></div>`).join('') : '<div class="empty">Belum ada area. Karyawan masih bisa mengetik area lewat pilihan "Lainnya".</div>';
+  $('arList').querySelectorAll('.item').forEach((it) => it.querySelector('[data-act="del"]').addEventListener('click', async () => {
+    const a = it.dataset.a; if (!confirm('Hapus area "' + a + '"?')) return;
+    try { const st = await sendAndConfirm('areaHapus', { nama: a }, loadState, (x) => !(x.areas || []).includes(a)); if (st) { renderAreaAdmin(); toast('✅ Area dihapus'); } else toast(NOT_CONFIRMED, true); } catch (e) { toast(e.message, true); }
+  }));
+}
+$('arAdd').addEventListener('click', async () => {
+  const nama = $('arNew').value.replace(/[;=|]/g, ' ').replace(/\s+/g, ' ').trim(); if (!nama) return toast('Isi nama area', true);
+  const b = $('arAdd'); b.disabled = true;
+  try { const st = await sendAndConfirm('areaSave', { nama }, loadState, (x) => (x.areas || []).some((y) => y.toLowerCase() === nama.toLowerCase())); if (st) { $('arNew').value = ''; renderAreaAdmin(); toast('✅ Area ditambahkan'); } else toast(NOT_CONFIRMED, true); } catch (e) { toast(e.message, true); }
+  b.disabled = false;
+});
 function renderUnitAdmin() {
+  renderAreaAdmin();
   const units = (S && S.units) || [];
   const cnt = {}; kyRows.forEach((r) => { if (r.aktif !== 'N') cnt[r.unit] = (cnt[r.unit] || 0) + 1; });
   $('unList').innerHTML = units.length ? units.map((u) => `<div class="item row between" data-u="${esc(u)}"><div><div class="t">${esc(u)}</div><div class="small dim">${cnt[u] || 0} karyawan</div></div><div class="row"><button class="btn btn-sm" data-act="ren">Ubah</button><button class="btn btn-sm" data-act="del">Hapus</button></div></div>`).join('') : '<div class="empty">Belum ada unit.</div>';

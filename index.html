@@ -619,8 +619,8 @@ body:not(.authed) #app{display:none;} body.authed #loginScreen{display:none;}
 .dsh-u .tr{grid-column:1/-1;height:9px;border-radius:6px;background:#e9eef8;overflow:hidden}.dsh-u .tr i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#2fe0c8,#0b9d96)}
 .dsh-u .ex{grid-column:1/-1;font-size:11px;color:#6b7a99}
 .dsh-att h5{margin:10px 0 6px;font:800 12.5px 'Plus Jakarta Sans',sans-serif;color:#14213d}.dsh-att h5:first-child{margin-top:0}
-.dsh-att .pl{display:flex;flex-wrap:wrap;gap:6px}.dsh-att .pl button{border:1px solid #e3eaf7;background:#fff;border-radius:12px;padding:6px 10px;font:600 12px 'Plus Jakarta Sans',sans-serif;color:#14213d;box-shadow:0 5px 9px -6px rgba(19,40,90,.5);cursor:pointer}
-.dsh-att .pl button b{color:#c2540a;margin-left:4px}.dsh-att .ok{font-size:12px;color:#18805a}
+.dsh-att .pl{display:flex;flex-direction:column;gap:6px}.dsh-att .pl button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border:1px solid #e3eaf7;background:#fff;border-radius:12px;padding:6px 10px;font:600 12px 'Plus Jakarta Sans',sans-serif;color:#14213d;box-shadow:0 5px 9px -6px rgba(19,40,90,.5);cursor:pointer}
+.dsh-att .pl button b{color:#c2540a;margin-left:4px;white-space:nowrap}.dsh-att .pl .pn small{display:block;font-weight:600;font-size:10.5px;color:#6b7a99}.dsh-att .ok{font-size:12px;color:#18805a}
 .dsh-met{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.dsh-met button{border:1px solid #dbe4f5;border-radius:12px;padding:7px 11px;font:700 12px 'Plus Jakarta Sans',sans-serif;color:#4a5878;background:linear-gradient(160deg,#fff,#EAF0FA);box-shadow:0 6px 10px -7px rgba(19,40,90,.55),0 1px 0 #fff inset;cursor:pointer}
 .dsh-met button.on{color:#fff;border-color:transparent;background:linear-gradient(145deg,#4c9bf0,#1458b0);box-shadow:0 8px 12px -7px rgba(20,88,176,.8);text-shadow:0 1px 2px rgba(0,30,80,.35)}
 .dsh-u{margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed #e0e7f4}.dsh-u:last-of-type{border-bottom:0}
@@ -777,6 +777,18 @@ button.tag.sc{border:0;font-family:inherit;cursor:pointer;} button.tag.sc.zero{c
 .ar-in{margin-top:8px;width:100%;border:1.5px solid #cfd9ee;border-radius:10px;padding:9px;font-size:13px}
 .ar-tag{display:inline-block;background:#e8f3ff;color:#0b4a9a;border-radius:7px;padding:1px 7px;font-size:11px;font-weight:800;margin-right:4px;white-space:nowrap}
 .paper .ket{margin-top:8px;font-size:10.5px;border:1px solid #d5def0;border-radius:6px;padding:6px 8px}
+
+.dsh-t3 td.tl{text-align:left;white-space:normal;font-size:10px;min-width:70px}.dsh-t3 tbody th{min-width:120px;white-space:normal}.dsh-t3 .nm{all:unset;cursor:pointer;color:#0b4a9a;font-weight:800;font-size:11px}
+.dsh-t3 td.cp{white-space:nowrap}.dsh-t3 td.cp i{font-style:normal;font-weight:800;font-size:9px;border-radius:6px;padding:1px 4px;margin:0 1px;background:#eef3fb}.dsh-t3 .wr{color:#c2540a;font-weight:800}
+.paper table.det2{table-layout:auto;font-size:9.5px}.paper table.det2 th,.paper table.det2 td{font-size:9.5px;padding:3px 4px}.paper table.det2 th{text-align:center}.paper table.det2 td:nth-child(2){text-align:left}.paper td.wr{color:#9c2236;font-weight:800}
+.paper table.bxs{margin:6px 0 8px;table-layout:fixed}.paper table.bxs td.bx{text-align:center;padding:6px 4px;background:#f1f5fb}.paper td.bx b{display:block;font-size:15px;color:#0b2a5b}.paper td.bx span{font-size:9.5px;color:#44557a}
+.paper .ket{margin-top:6px}.paper .ket+.ket{margin-top:6px}
+.paper .pcols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}.paper .pcol{border:1px solid #d5def0;border-radius:6px;padding:6px 10px;break-inside:avoid}.paper .pcol b{display:block;margin-bottom:3px;font-size:10.5px}.paper .pcol ol{margin:0;padding-left:18px;font-size:10px}.paper .pcol li span{color:#6b7a99}.paper .pcol li em{font-style:normal;font-weight:800;color:#9c2236}
+.paper.land .ttd{page-break-inside:avoid;margin-top:8px;margin-bottom:8px}.paper.land .ttd div{height:auto;min-height:44px}.paper.land .ttd b{margin-top:22px;width:60%;margin-left:auto;margin-right:auto}
+.rk-wrap.land{max-width:1120px}.paper.land{overflow-x:auto}.paper.land>table.det2{min-width:900px}
+@media print{.paper.land>table.det2{min-width:0}.paper table.det2{page-break-inside:auto}.paper table.det2 tr{page-break-inside:avoid}.paper table.det2 thead{display:table-header-group}}
+.paper .pgb{margin-bottom:10px}.paper .pgh{background:#e8effa;border:1px solid #9aa6bd;border-bottom:0;padding:4px 6px;font-size:11px;break-after:avoid;page-break-after:avoid}.paper .pgh span{color:#44557a;margin-left:6px}
+.paper table.dtl{margin-bottom:0}.paper table.dtl td:last-child{text-align:left}.paper table.dtl tr{page-break-inside:avoid}.paper table.dtl td:nth-child(2){text-align:left}
 </style>
 </head>
 <body>
@@ -1028,7 +1040,7 @@ button.tag.sc{border:0;font-family:inherit;cursor:pointer;} button.tag.sc.zero{c
 /* ============================================================
    KONFIGURASI — isi dengan URL Web App Apps Script Anda
    ============================================================ */
-const API_URL = "https://script.google.com/macros/s/AKfycbyy_udMlesbD32gywSY205MBJQsSfc86BzvPCUzyNhY-_aZvEtSVY2YS8bniZj-7Qr6/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbzLOCEuVsR-P8d4ZJU7lsMwpAPnMRTTRJlwLme8WhpVSqKr13VO3Oa1EoxkF3RG6kYi/exec";
 
 /* ---------------- util ---------------- */
 const $ = (id) => document.getElementById(id);
@@ -1743,7 +1755,7 @@ async function loadTim() {
     tmRaw = { rows, laporan: lap, users: Object.values(users), units: Object.keys(units).sort() };
   } catch (e) { $('tmList').innerHTML = `<div class="banner red">${esc(e.message)}</div>`; return; }
   tmBuildView(); tmLimit = 40;
-  const cur = $('tmUnit').value; $('tmUnit').innerHTML = '<option value="">Semua unit</option>' + tmData.units.filter((u) => String(u || '').trim()).map((u) => `<option>${esc(u)}</option>`).join('') + (tmData.summary.some((x) => !String(x.unit || '').trim()) ? '<option value="__none">(Tanpa unit)</option>' : ''); $('tmUnit').value = cur;
+  const cur = $('tmUnit').value; $('tmUnit').innerHTML = '<option value="">Semua unit</option>' + tmData.units.filter((u) => String(u || '').trim()).map((u) => `<option>${esc(u)}</option>`).join('') + (tmData.summary.some((x) => !String(x.unit || '').trim()) ? '<option value="__none">(Tanpa unit)</option>' : ''); $('tmUnit').value = cur; if (me && me.role === 'atasan') { const o = $('tmUnit').options[0]; if (o) o.textContent = 'Unit saya' + (me.unit ? ' (' + me.unit + ')' : ''); }
   renderTim();
 }
 function statTiles(items, cls) { return '<div class="stat-tiles ' + (cls || '') + '">' + items.map((i) => `<div class="st ${i[0]}"><i>${i[1]}</i><b>${i[2]}</b><span>${i[3]}</span></div>`).join('') + '</div>'; }
@@ -1886,7 +1898,7 @@ function renderDash() {
   // rincian shift
   const sh = { P: 0, S: 0, D: 0, M: 0, R: 0 }; staff.forEach((x) => { SH_ALL.forEach((k) => { sh[k] += (x[k] || 0); }); });
   // perlu perhatian
-  const pl = (arr, f) => arr.length ? '<div class="pl">' + arr.map((x) => `<button data-u="${esc(x.userId)}">${esc(x.nama)}${f ? '<b>' + f(x) + '</b>' : ''}</button>`).join('') + '</div>' : '<div class="ok">✔ Tidak ada</div>';
+  const pl = (arr, f) => arr.length ? '<div class="pl">' + arr.map((x) => `<button data-u="${esc(x.userId)}"><span class="pn">${esc(x.nama)}${String(x.unit || '').trim() ? '<small>' + esc(String(x.unit).trim()) + '</small>' : ''}</span>${f ? '<b>' + f(x) + '</b>' : ''}</button>`).join('') + '</div>' : '<div class="ok">✔ Tidak ada</div>';
   const nol = staff.filter((x) => !x.hari && !x.belum), lupa = staff.filter((x) => x.belum > 0).sort((a, b) => b.belum - a.belum), cekL = staff.filter((x) => x.cek > 0).sort((a, b) => b.cek - a.cek), lemL = staff.filter((x) => (x.lembur || 0) > 0).sort((a, b) => b.lembur - a.lembur), shL = staff.filter((x) => shTot(x) > 0).sort((a, b) => shTot(b) - shTot(a));
   const att = `<div class="dsh-card dsh-att"><h4>Perlu perhatian</h4><div class="sub">Ketuk nama untuk melihat detail dan foto absen</div>
     <h5>Belum pernah absen periode ini (${nol.length})</h5>${pl(nol.slice(0, 12))}${nol.length > 12 ? `<div class="small dim" style="margin-top:6px">dan ${nol.length - 12} lainnya</div>` : ''}
@@ -1894,7 +1906,11 @@ function renderDash() {
     <h5>Absen perlu dicek (${cekL.length})</h5>${pl(cekL.slice(0, 8), (x) => x.cek + '×')}
     <h5>Shift terbanyak</h5>${pl(shL.slice(0, 5), (x) => shTot(x) + ' shift')}
     <h5>Jam lembur terbanyak</h5>${pl(lemL.slice(0, 5), (x) => fmtDur(x.lembur))}</div>`;
-  $('tmDash').innerHTML = tabel + '<div class="dsh-sec">📊 Diagram beban kerja</div>' + diagUnit + diagKomp + diagBanding + '<div class="dsh-sec">📋 Rincian</div>' + rinci + att;
+  const ds = dashStats();
+  const erow = (e) => `<tr><th><button class="nm" data-u="${esc(e.id)}">${esc(e.nama)}</button></th><td class="tl">${esc(e.unit || '—')}</td><td>${e.hari}</td><td>${e.shift}</td><td class="cp">${SH_ALL.slice(0, 4).filter((k) => e[k]).map((k) => `<i class="sh-${k}">${k}${e[k]}</i>`).join('') || '—'}</td><td>${e.masuk}</td><td>${e.pulang}</td><td>${jamF(e.jam)}</td><td>${e.lem ? jamF(e.lem) : '—'}</td><td>${e.tugas}</td><td>${e.lapD}/${e.hadirD}</td><td class="${e.belum ? 'wr' : ''}">${e.belum || '—'}</td><td class="${e.cek ? 'wr' : ''}">${e.cek || '—'}</td></tr>`;
+  const rinciP = `<div class="dsh-card"><h4>Rincian per pegawai</h4><div class="sub">Geser tabel ke samping · ketuk nama untuk detail dan foto absen · rata jam masuk/pulang tidak termasuk lembur</div><div class="dsh-tw"><table class="dsh-t dsh-t3"><thead><tr><th>Nama</th><th>Unit</th><th>Hadir</th><th>Shift</th><th>Jenis shift</th><th>Rata masuk</th><th>Rata pulang</th><th>Jam kerja</th><th>Lembur (j)</th><th>Tugas</th><th>Laporan</th><th>Lupa pulang</th><th>Cek</th></tr></thead><tbody>${ds.emp.map(erow).join('') || '<tr><td colspan="13">Tidak ada data.</td></tr>'}</tbody></table></div><div class="dsh-note">Laporan = hari yang ada laporannya dari hari hadir · Tugas = jumlah baris uraian laporan · Untuk versi lengkap, ketuk ikon cetak (otomatis landscape).</div></div>`;
+  $('tmDash').innerHTML = tabel + '<div class="dsh-sec">📊 Diagram beban kerja</div>' + diagUnit + diagKomp + diagBanding + '<div class="dsh-sec">📋 Rincian</div>' + rinci + rinciP + att;
+  $('tmDash').querySelectorAll('.dsh-t3 .nm').forEach((b) => b.addEventListener('click', () => openEmployee(b.dataset.u)));
   $('tmDash').querySelectorAll('.dsh-met button').forEach((b) => b.addEventListener('click', () => { dsMetric = b.dataset.k; renderDash(); }));
   $('tmDash').querySelectorAll('.dsh-att .pl button').forEach((b) => b.addEventListener('click', () => openEmployee(b.dataset.u)));
 }
@@ -2430,7 +2446,12 @@ $('jdSave').addEventListener('click', async () => {
 
 
 /* ===== v32: cetak Tim/Jadwal, Jadwal Tim per tanggal ===== */
-function paperOpen(html) { $('rkPaper').innerHTML = html; $('ovRekap').className = 'overlay show'; $('ovRekap').scrollTop = 0; }
+function paperOpen(html, land) {
+  let st = document.getElementById('pgOri'); if (!st) { st = document.createElement('style'); st.id = 'pgOri'; document.head.appendChild(st); }
+  st.textContent = land ? '@page{size:A4 landscape;margin:10mm}' : '';
+  $('rkPaper').className = 'paper' + (land ? ' land' : ''); $('rkPaper').parentNode.classList.toggle('land', !!land);
+  $('rkPaper').innerHTML = html; $('ovRekap').className = 'overlay show'; $('ovRekap').scrollTop = 0;
+}
 function paperKop(sub) { const logo = $('lgLogo') ? $('lgLogo').src : ''; return `<div class="kop">${logo ? `<img src="${logo}" alt="">` : ''}<div><b>RSI At-Tin Husada Ngawi</b><span>${esc(sub)}</span></div></div>`; }
 function paperFoot() { const nw = nowJ(); return `<div class="foot2">Dicetak dari aplikasi Absensi RSI At-Tin Husada · ${esc(fmtDate(nw.date))} ${esc(nw.hhmm)}</div>`; }
 function jdShiftText(v, d) { return v ? (v === 'L' ? 'Libur' : v.split('+').map((k) => (SHIFT_NAME[k] || k) + (d && jdAr(d, k) ? ' (' + jdAr(d, k) + ')' : '')).join(' + ')) : '—'; }
@@ -2446,12 +2467,83 @@ function openJdPrint() {
 }
 $('jdPrint').addEventListener('click', openJdPrint);
 function tmScope() { const unit = $('tmUnit').value; return { unit, sum: tmData.summary.filter((s) => !unit || (unit === '__none' ? !String(s.unit || '').trim() : s.unit === unit)) }; }
+const clk = (t) => { const m = /^(\d{1,2}):(\d{2})/.exec(String(t || '')); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+function avgClock(list) {
+  const v = list.filter((x) => x != null); if (!v.length) return '—';
+  let sx = 0, sy = 0; v.forEach((m) => { const a = m / 1440 * 2 * Math.PI; sx += Math.cos(a); sy += Math.sin(a); });
+  let a = Math.atan2(sy, sx); if (a < 0) a += 2 * Math.PI; const m = Math.round(a / (2 * Math.PI) * 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60);
+}
+/** Angka dasbord untuk unit terpilih: tiles, rekap per unit, rincian per pegawai, daftar perlu perhatian. */
+function dashStats() {
+  const unit = $('tmUnit').value, today = S ? S.today : nowJ().date;
+  const inU = (x) => !unit || (unit === '__none' ? !String(x.unit || '').trim() : x.unit === unit);
+  const staff = tmData.summary.filter(inU), ids = new Set(staff.map((x) => x.userId));
+  const rows = tmData.rows.filter((r) => ids.has(r.userId) && !isInvalid(r) && r.shift !== 'L');
+  const days = dashDays(tmData.period), nDays = Math.max(1, days.filter((d) => d <= today).length);
+  const byDay = {}; days.forEach((d) => { byDay[d] = new Set(); }); rows.forEach((r) => { if (byDay[r.tanggal]) byDay[r.tanggal].add(r.userId); });
+  const sumDay = days.reduce((a, d) => a + byDay[d].size, 0), avg = sumDay / nDays, pct = staff.length ? Math.round(avg / staff.length * 100) : 0;
+  const lapUD = new Set(), lapCnt = {};
+  Object.keys(tmData.laporan || {}).forEach((k) => { const m = /^(.*)_(\d{4}-\d{2}-\d{2})_(.*)$/.exec(k); if (m) { lapUD.add(m[1] + '|' + m[2]); lapCnt[m[1]] = (lapCnt[m[1]] || 0) + taskCount(tmData.laporan[k]); } });
+  const per = {}; staff.forEach((x) => { per[x.userId] = { s: x, masuk: [], pulang: [], jam: 0, lem: 0, hadirD: new Set(), lapD: 0 }; });
+  rows.forEach((r) => { const p = per[r.userId]; if (!p) return; p.hadirD.add(r.tanggal); if (r.shift !== 'R') { p.masuk.push(clk(r.jamMasuk)); if (r.jamPulang) p.pulang.push(clk(r.jamPulang)); } if (r.durasi != null) { if (r.shift === 'R') p.lem += r.durasi; else p.jam += r.durasi; } });
+  let kerja = 0, lem = 0, lapOk = 0, hadirAll = 0;
+  const emp = staff.map((x) => { const p = per[x.userId]; p.hadirD.forEach((d) => { if (lapUD.has(x.userId + '|' + d)) p.lapD++; }); kerja += p.jam; lem += p.lem; lapOk += p.lapD; hadirAll += p.hadirD.size;
+    return { id: x.userId, nama: x.nama, unit: String(x.unit || '').trim(), hari: x.hari, shift: shTot(x), P: x.P || 0, S: x.S || 0, D: x.D || 0, M: x.M || 0, R: x.R || 0, masuk: avgClock(p.masuk), pulang: avgClock(p.pulang), jam: p.jam, lem: p.lem, tugas: lapCnt[x.userId] || 0, lapD: p.lapD, hadirD: p.hadirD.size, belum: x.belum || 0, cek: x.cek || 0 }; })
+    .sort((a, b) => a.unit.localeCompare(b.unit) || a.nama.localeCompare(b.nama));
+  const U = {}; emp.forEach((e) => { const k = e.unit || 'Tanpa unit'; const u = (U[k] = U[k] || { k, n: 0, hari: 0, shift: 0, tugas: 0, jam: 0, lem: 0, cek: 0, belum: 0 }); u.n++; u.hari += e.hari; u.shift += e.shift; u.tugas += e.tugas; u.jam += e.jam; u.lem += e.lem; u.cek += e.cek; u.belum += e.belum; });
+  const units = Object.keys(U).sort((a, b) => a.localeCompare(b)).map((k) => U[k]);
+  return { unit, staff, emp, units, tiles: { n: staff.length, avg, pct, kerja, lem, lapPct: hadirAll ? Math.round(lapOk / hadirAll * 100) : 0 } };
+}
+const jamF = (m) => dsN((m || 0) / 60, 1);
 function openTimPrint() {
   if (!tmData) return toast('Data belum dimuat', true);
-  const { unit, sum } = tmScope(); const list = sum.slice().sort((a, b) => (a.unit || '').localeCompare(b.unit || '') || a.nama.localeCompare(b.nama));
-  const rows = list.map((s, i) => `<tr><td class="n">${i + 1}</td><td>${esc(s.nama)}</td><td>${esc(s.unit || '')}</td><td class="n">${s.hari}</td><td class="n">${shTot(s)}</td><td class="n">${fmtDur(s.lembur || 0)}</td><td class="n">${s.cek || 0}</td></tr>`).join('');
-  paperOpen(`${paperKop('Rekap Absensi Tim')}<h2>REKAP KEHADIRAN TIM</h2><div class="per">${esc(fmtRange())}${unit && unit !== '__none' ? ' · Unit ' + esc(unit) : ''}</div>
-    <table class="det"><tr><th class="n" style="width:28px">No</th><th style="width:30%">Nama</th><th>Unit</th><th class="n">Hadir</th><th class="n">Shift</th><th class="n">Lembur</th><th class="n">Cek</th></tr>${rows || '<tr><td colspan="7">Tidak ada data.</td></tr>'}</table>${paperFoot()}`);
+  if (tmMode === 'dasbor') return openDashPrint();
+  const { unit, sum } = tmScope(), q = $('tmSearch').value.trim().toLowerCase(), by = tmData.byUser;
+  let list = sum.filter((s) => !q || s.nama.toLowerCase().includes(q));
+  if (tmShift) list = list.filter((s) => (s[tmShift] || 0) > 0);
+  if (tmFilter === 'cek') list = list.filter((s) => s.cek > 0); else if (tmFilter === 'belum') list = list.filter((s) => s.belum > 0);
+  else if (tmFilter === 'pulang') list = list.filter((s) => (by[s.userId] || []).some((x) => x.jamPulang)); else if (tmFilter === 'hadir') list = list.filter((s) => by[s.userId]); else if (tmFilter === 'belumabsen') list = list.filter((s) => !by[s.userId]);
+  list = list.slice().sort((a, b) => (a.unit || '').localeCompare(b.unit || '') || a.nama.localeCompare(b.nama));
+  const rows = list.map((s, i) => `<tr><td class="n">${i + 1}</td><td>${esc(s.nama)}</td><td>${esc(s.unit || '')}</td><td class="n">${s.hari}</td><td class="n">${shTot(s)}</td>${['P', 'S', 'D', 'M', 'L'].map((k) => `<td class="n">${s[k] || '-'}</td>`).join('')}<td class="n">${fmtDur(s.lembur || 0)}</td><td class="n">${s.cek || 0}</td></tr>`).join('');
+  const gt = list.reduce((a, s) => { a.hari += s.hari; a.sh += shTot(s); ['P', 'S', 'D', 'M', 'L'].forEach((k) => { a[k] += s[k] || 0; }); return a; }, { hari: 0, sh: 0, P: 0, S: 0, D: 0, M: 0, L: 0 });
+  const ket = (r) => { const f = flagsOf(r), o = []; if (isInvalid(r)) o.push('TIDAK SAH'); if (r.shift === 'L') o.push('Libur'); if (!r.jamPulang && (f.includes('LUPA_PULANG') || r.open)) o.push(r.open ? 'Belum pulang' : 'Lupa pulang'); if (f.includes('KOREKSI')) o.push('Dikoreksi'); else if (needCheck(r)) o.push('Perlu dicek'); if (r.catatan) o.push(r.catatan); return o.join(', '); };
+  const blocks = list.map((s) => {
+    let rr = tmData.rows.filter((r) => r.userId === s.userId && (!tmShift || r.shift === tmShift)).sort((a, b) => (a.tanggal + a.jamMasuk < b.tanggal + b.jamMasuk ? -1 : 1));
+    const ok = rr.filter((r) => !isInvalid(r) && r.shift !== 'L'), jam = ok.reduce((a, r) => a + (r.shift !== 'R' && r.durasi ? r.durasi : 0), 0);
+    const dtl = rr.map((r, i) => { const p = r.tanggal.split('-'), dt = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); const nx = r.jamPulang && r.tglPulang && r.tglPulang !== r.tanggal ? ' (+1)' : ''; return `<tr class="${isInvalid(r) ? 'bad' : ''}"><td class="n">${i + 1}</td><td>${esc(fmtDateShort(r.tanggal))}</td><td>${esc(DAYS[dt.getUTCDay()])}</td><td>${esc(SHIFT_NAME[r.shift] || r.shift)}</td><td class="n">${r.shift === 'L' ? '-' : esc(r.jamMasuk || '-')}</td><td class="n">${r.shift === 'L' ? '-' : (r.jamPulang ? esc(r.jamPulang) + nx : '-')}</td><td class="n">${r.durasi != null && r.shift !== 'L' ? fmtDur(r.durasi) : '-'}</td><td>${esc(ket(r))}</td></tr>`; }).join('');
+    const sh = SH_ALL.filter((k) => (s[k] || 0) > 0).map((k) => SHIFT_NAME[k] + ' ' + s[k]).join(' · ') || '-';
+    return `<div class="pgb"><div class="pgh"><b>${esc(s.nama)}</b> <span>${esc(s.unit || '-')}</span></div>
+      <table class="det2 dtl"><tr><th class="n" style="width:26px">No</th><th style="width:70px">Tanggal</th><th style="width:48px">Hari</th><th style="width:60px">Shift</th><th class="n" style="width:56px">Jam masuk</th><th class="n" style="width:62px">Jam pulang</th><th class="n" style="width:56px">Durasi</th><th>Keterangan</th></tr>${dtl || '<tr><td colspan="8">Tidak ada absen pada periode ini.</td></tr>'}
+      <tr class="tot"><td colspan="4">Total: ${s.hari} hari hadir · <b>${shTot(s)} shift</b> (${esc(sh)})</td><td colspan="2" class="n">Jam kerja</td><td class="n">${fmtDur(jam)}</td><td>${s.lembur ? 'Lembur ' + fmtDur(s.lembur) : ''}${s.cek ? (s.lembur ? ' · ' : '') + s.cek + ' perlu dicek' : ''}</td></tr></table></div>`; }).join('');
+  paperOpen(`${paperKop('Rekap Absensi Tim')}<h2>REKAP KEHADIRAN TIM</h2><div class="per">${esc(fmtRange())}${unit && unit !== '__none' ? ' · Unit ' + esc(unit) : ''}${tmShift ? ' · Shift ' + esc(SHIFT_NAME[tmShift]) : ''}</div>
+    <div class="sec">Ringkasan</div>
+    <table class="det2"><tr><th class="n" rowspan="2" style="width:28px">No</th><th rowspan="2">Nama</th><th rowspan="2">Unit</th><th class="n" rowspan="2">Hadir (hari)</th><th class="n" colspan="6">Shift</th><th class="n" rowspan="2">Lembur</th><th class="n" rowspan="2">Cek</th></tr><tr><th class="n">Total</th><th class="n">Pagi</th><th class="n">Siang</th><th class="n">Mid</th><th class="n">Malam</th><th class="n">Libur</th></tr>${rows || '<tr><td colspan="12">Tidak ada data.</td></tr>'}<tr class="tot"><td></td><td colspan="2">Total ${list.length} pegawai</td><td class="n">${gt.hari}</td><td class="n">${gt.sh}</td><td class="n">${gt.P}</td><td class="n">${gt.S}</td><td class="n">${gt.D}</td><td class="n">${gt.M}</td><td class="n">${gt.L}</td><td></td><td></td></tr></table>
+    ${list.length ? '<div class="sec">Rincian jam masuk &amp; pulang per pegawai</div>' + blocks : ''}${paperFoot()}`);
+}
+function openDashPrint() {
+  const d = dashStats(), t = d.tiles, unit = d.unit;
+  const tot = d.emp.reduce((a, e) => { ['hari', 'shift', 'P', 'S', 'D', 'M', 'tugas', 'lapD', 'hadirD', 'jam', 'lem', 'belum', 'cek'].forEach((k) => { a[k] = (a[k] || 0) + e[k]; }); return a; }, {});
+  const box = (lb, v) => `<td class="bx"><b>${v}</b><span>${lb}</span></td>`;
+  const tiles = `<table class="bxs"><tr>${box('Karyawan aktif', t.n)}${box('Rata hadir / hari', dsN(t.avg, 0))}${box('Tingkat hadir', t.pct + '%')}${box('Total jam kerja', dsH(t.kerja))}${box('Jam lembur', dsH(t.lem))}${box('Laporan terisi', t.lapPct + '%')}</tr></table>`;
+  const urows = d.units.map((u) => `<tr><td>${esc(u.k)}</td><td class="n">${u.n}</td><td class="n">${u.hari}</td><td class="n">${dsN(u.n ? u.hari / u.n : 0, 1)}</td><td class="n">${u.shift}</td><td class="n">${dsN(u.n ? u.shift / u.n : 0, 1)}</td><td class="n">${u.tugas}</td><td class="n">${jamF(u.jam)}</td><td class="n">${jamF(u.lem)}</td><td class="n">${u.belum}</td><td class="n">${u.cek}</td></tr>`).join('');
+  const utot = d.units.reduce((a, u) => { a.n += u.n; a.hari += u.hari; a.shift += u.shift; a.tugas += u.tugas; a.jam += u.jam; a.lem += u.lem; a.belum += u.belum; a.cek += u.cek; return a; }, { n: 0, hari: 0, shift: 0, tugas: 0, jam: 0, lem: 0, belum: 0, cek: 0 });
+  const erows = d.emp.map((e, i) => `<tr><td class="n">${i + 1}</td><td>${esc(e.nama)}</td><td>${esc(e.unit)}</td><td class="n">${e.hari}</td><td class="n">${e.shift}</td><td class="n">${e.P || '-'}</td><td class="n">${e.S || '-'}</td><td class="n">${e.D || '-'}</td><td class="n">${e.M || '-'}</td><td class="n">${e.masuk}</td><td class="n">${e.pulang}</td><td class="n">${jamF(e.jam)}</td><td class="n">${e.lem ? jamF(e.lem) : '-'}</td><td class="n">${e.tugas}</td><td class="n">${e.lapD}/${e.hadirD}</td><td class="n${e.belum ? ' wr' : ''}">${e.belum || '-'}</td><td class="n${e.cek ? ' wr' : ''}">${e.cek || '-'}</td></tr>`).join('');
+  const nol = d.emp.filter((e) => !e.hari && !e.belum), lupa = d.emp.filter((e) => e.belum > 0), cekL = d.emp.filter((e) => e.cek > 0);
+  const col = (jd, arr, f) => `<div class="pcol"><b>${jd} (${arr.length})</b>${arr.length ? '<ol>' + arr.map((e) => `<li>${esc(e.nama)}${e.unit ? ' <span>· ' + esc(e.unit) + '</span>' : ''}${f ? ' <em>' + f(e) + '</em>' : ''}</li>`).join('') + '</ol>' : '<div class="mut">— Tidak ada</div>'}</div>`;
+  const attn = `<div class="pcols">${col('Belum pernah absen periode ini', nol)}${col('Lupa absen pulang', lupa, (e) => e.belum + '×')}${col('Absen perlu dicek', cekL, (e) => e.cek + '×')}</div>`;
+  paperOpen(`${paperKop('Dasbord Kehadiran & Beban Kerja')}<h2>LAPORAN DASBORD KEHADIRAN &amp; BEBAN KERJA</h2><div class="per">${esc(fmtRange())}${unit && unit !== '__none' ? ' · Unit ' + esc(unit) : ' · Semua unit'}</div>
+    ${tiles}
+    <div class="sec">1. Rekap per unit</div>
+    <table class="det2"><tr><th>Unit</th><th class="n">Peg.</th><th class="n">Hadir (hari)</th><th class="n">Rata/peg.</th><th class="n">Shift</th><th class="n">Rata/peg.</th><th class="n">Tugas</th><th class="n">Jam kerja</th><th class="n">Lembur (j)</th><th class="n">Lupa pulang</th><th class="n">Cek</th></tr>${urows || '<tr><td colspan="11">Tidak ada data.</td></tr>'}
+    <tr class="tot"><td>Total</td><td class="n">${utot.n}</td><td class="n">${utot.hari}</td><td class="n">${dsN(utot.n ? utot.hari / utot.n : 0, 1)}</td><td class="n">${utot.shift}</td><td class="n">${dsN(utot.n ? utot.shift / utot.n : 0, 1)}</td><td class="n">${utot.tugas}</td><td class="n">${jamF(utot.jam)}</td><td class="n">${jamF(utot.lem)}</td><td class="n">${utot.belum}</td><td class="n">${utot.cek}</td></tr></table>
+    <div class="sec">2. Rincian per pegawai</div>
+    <table class="det2"><tr><th class="n" rowspan="2">No</th><th rowspan="2">Nama</th><th rowspan="2">Unit</th><th class="n" rowspan="2">Hadir (hari)</th><th class="n" rowspan="2">Total shift</th><th class="n" colspan="4">Shift per jenis</th><th class="n" rowspan="2">Rata jam masuk</th><th class="n" rowspan="2">Rata jam pulang</th><th class="n" rowspan="2">Jam kerja</th><th class="n" rowspan="2">Lembur (j)</th><th class="n" rowspan="2">Tugas</th><th class="n" rowspan="2">Laporan terisi</th><th class="n" rowspan="2">Lupa pulang</th><th class="n" rowspan="2">Cek</th></tr>
+    <tr><th class="n">Pagi</th><th class="n">Siang</th><th class="n">Mid</th><th class="n">Malam</th></tr>${erows || '<tr><td colspan="17">Tidak ada data.</td></tr>'}
+    <tr class="tot"><td></td><td colspan="2">Total</td><td class="n">${tot.hari || 0}</td><td class="n">${tot.shift || 0}</td><td class="n">${tot.P || 0}</td><td class="n">${tot.S || 0}</td><td class="n">${tot.D || 0}</td><td class="n">${tot.M || 0}</td><td></td><td></td><td class="n">${jamF(tot.jam)}</td><td class="n">${jamF(tot.lem)}</td><td class="n">${tot.tugas || 0}</td><td class="n">${tot.lapD || 0}/${tot.hadirD || 0}</td><td class="n">${tot.belum || 0}</td><td class="n">${tot.cek || 0}</td></tr></table>
+    <div class="sec">3. Perlu perhatian</div>
+    ${attn}
+    <div class="ket"><b>Keterangan:</b> Hadir = hari dengan absen masuk &amp; pulang · Rata jam masuk/pulang = rata-rata jam absen (tidak termasuk lembur) · Jam kerja dalam jam (lembur dipisah) · Tugas = jumlah baris uraian pada laporan harian · Laporan terisi = hari yang ada laporannya dari hari hadir · Lupa pulang = absen masuk tanpa absen pulang · Cek = absen yang perlu diperiksa Koord.</div>
+    <div class="ttd"><div>Koord. / Kepala Unit<b>(................................)</b></div><div>Mengetahui<b>(................................)</b></div></div>${paperFoot()}`, true);
 }
 $('tmPrint').addEventListener('click', openTimPrint);
 /* Jadwal rencana semua karyawan (dipakai Tim untuk filter shift pada tanggal yang belum ada absen) */
